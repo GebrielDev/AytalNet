@@ -1,0 +1,29 @@
+name: Publish over-the-air update
+
+# Started by hand (from the Expo dashboard or `eas workflow:run`).
+# Publishes the JavaScript of the chosen commit to one update channel.
+# Only phones whose build has the same app version (the runtime version)
+# and channel receive it.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options:
+          - production
+          - preview
+        required: true
+        default: production
+      message:
+        type: string
+        required: false
+        description: 'Shown in the Expo dashboard. Defaults to the commit message.'
+
+jobs:
+  publish_update:
+    name: Publish update
+    type: update
+    environment: production
+    params:
+      channel: ${{ inputs.channel }}
+      message: ${{ inputs.message || github.event.head_commit.message || 'Manual update' }}
