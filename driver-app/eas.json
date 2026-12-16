@@ -11,11 +11,13 @@
       },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api.startechsolutions.us/api"
-      }
+      },
+      "channel": "dev"
     },
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "channel": "development"
     },
     "preview": {
       "distribution": "internal",
@@ -24,13 +26,15 @@
       },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api.startechsolutions.us/api"
-      }
+      },
+      "channel": "preview"
     },
     "production": {
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api.startechsolutions.us/api"
-      }
+      },
+      "channel": "production"
     }
   },
   "submit": {
